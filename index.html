@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAM JAM FURNITURE - Bhatar Bazar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="logo">JAM JAM <span>FURNITURE</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Showroom</a></li>
+                <li><button class="admin-btn" onclick="openAdminModal()"><i class="fa-solid fa-lock"></i> Owner Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>JAM JAM FURNITURE</h1>
+            <p>ভাতাড় বাজারের বিশ্বস্ত স্টিল ও মেটাল ফার্নিচারের দোকান। আলমারি, শোকেস, সোফা, খাট, গদি, চেয়ার, টেবিল, ওয়াটার ফিল্টার, আলনাসহ সমস্ত হোম ফার্নিচার সুলভ মূল্যে পাওয়া যায়।</p>
+            <a href="#products" class="btn">কালেকশন দেখুন</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="product-header">
+            <h2>আমাদের ফার্নিচার কালেকশন</h2>
+            <button id="add-new-btn" class="btn add-item-btn" style="display:none;" onclick="openAddModal()">
+                <i class="fa-solid fa-plus"></i> নতুন ফার্নিচার যোগ করুন
+            </button>
+        </div>
+        <div class="product-grid" id="product-list">
+            <!-- Products loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Add/Edit Item Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">ফার্নিচারের তথ্য যোগ / পরিবর্তন করুন</h2>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <input type="hidden" id="editIndex">
+                <div class="form-group">
+                    <label>ফার্নিচারের নাম:</label>
+                    <input type="text" id="pName" placeholder="যেমন: Heavy Steel Almirah" required>
+                </div>
+                <div class="form-group">
+                    <label>দাম (₹):</label>
+                    <input type="text" id="pPrice" placeholder="যেমন: ₹12,500 বা দাম জানতে কল করুন" required>
+                </div>
+                <div class="form-group">
+                    <label>ছবি (Image URL):</label>
+                    <input type="url" id="pImg" placeholder="ইন্টারনেট বা ছবির সঠিক URL দিন" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="autoEnhance" checked>
+                        <b>✨ ছবির আলো ও কালার অটোমেটিক সুন্দর (Auto-Enhance) করুন</b>
+                    </label>
+                </div>
+                <button type="submit" class="btn save-btn">Save / সেভ করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact & Showroom Details -->
+    <section id="contact" class="contact">
+        <h2>আমাদের শোরুমের ঠিকানা</h2>
+        <div class="address-box">
+            <h3><i class="fa-solid fa-store"></i> JAM JAM FURNITURE</h3>
+            <p><i class="fa-solid fa-location-dot"></i> <strong>ঠিকানা:</strong> ভাতাড় বাজার (Bank of India-এর বিপরীতে), পূর্ব বর্ধমান, পশ্চিমবঙ্গ, ভারত</p>
+            <p id="phone-display"><i class="fa-solid fa-phone"></i> <strong>ফোন / হোয়াটসঅ্যাপ:</strong> <i>নম্বর শীঘ্রই আসছে...</i></p>
+            
+            <!-- Google Maps Link -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Bhatar+Bazar+Bank+of+India+Purba+Bardhaman" target="_blank" class="btn map-btn">
+                <i class="fa-solid fa-map-location-dot"></i> গুগল ম্যাপে লোকেশন দেখুন (Google Maps)
+            </a>
+
+            <!-- WhatsApp Link -->
+            <a id="whatsapp-link" href="#" target="_blank" class="btn whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন
+            </a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+              </html>
+              
